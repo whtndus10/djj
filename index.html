@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인터랙티브 탐사보도</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&family=Noto+Serif+KR:wght@300;400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- 공통 라이브러리 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- 메인 헤더 (타이틀 영역) -->
+  <header class="hero-header">
+    <div class="header-container">
+      <p class="category">인터랙티브 탐사보도</p>
+      <!-- 자바스크립트가 ### 마커를 분석해서 타이틀을 여기에 주입합니다 -->
+      <h1 class="main-title">로딩 중...</h1>
+      <p class="subtitle">잠시만 기다려 주세요.</p>
+      <div class="meta-info">
+        <span class="author">작성: 데이터저널리즘 4조</span>
+        <span class="date">발행일: 2026. 06. 07</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-wrapper">
+    <!-- article.txt 파일의 분석 결과물이 여기에 실시간으로 채워집니다 -->
+    <div id="dynamic-content"></div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-container">
+      <p class="credit"><strong>취재·기획</strong> 데이터저널리즘 4조</p>
+      <p class="credit"><strong>디자인·개발</strong> 인터랙티브 개발팀</p>
+      <hr class="footer-divider">
+      <p class="copyright">&copy; 2026. 데이터저널리즘 4조 All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 실시간 파서가 담긴 메인 자바스크립트 -->
+  <!-- 데이터를 가진 스크립트를 먼저 불러온 후, 파서가 담긴 main.js를 실행합니다 -->
+  <script src="./js/articledata.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
