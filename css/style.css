@@ -1,27 +1,26 @@
 /* ==========================================================================
-   0. 외부 폰트 불러오기 및 CSS 변수 설정 (현대적 뉴스 매체 톤)
+   0. 외부 폰트 불러오기 및 CSS 변수 설정
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&family=Noto+Serif+KR:ital,wght@0,400;0,700;1,400&display=swap');
 
 :root {
-  /* 배경 및 텍스트 색상 (황색조를 뺀 깨끗하고 세련된 톤) */
-  --bg-color: #FFFFFF;         /* 메인 배경: 깨끗한 화이트 */
-  --bg-subtle: #F8F9FA;        /* 서브 배경: 아주 밝고 차분한 라이트 그레이 */
+  /* 색상 구성 (황색조를 뺀 모던하고 깨끗한 톤) */
+  --bg-color: #FFFFFF;         /* 메인 배경: 순백색 */
+  --bg-subtle: #F8F9FA;        /* 서브 배경: 아주 연한 라이트 그레이 */
   --text-color: #111111;       /* 검정 */
   --text-muted: #333333;       /* 진회색 */
-  --border-color: #E9ECEF;     /* 경계선: 눈에 튀지 않는 깔끔한 회색 */
+  --border-color: #E9ECEF;     /* 얇은 경계선 */
 
-  /* 포인트 컬러 선택 (원하는 색상의 주석을 해제하여 사용하세요) */
-  --accent-color: #8B1A1A;     /* Option A: 깊은 적색 */
-  /* --accent-color: #C8932C; */ /* Option B: 머스타드 */
+  /* 포인트 컬러 (기본 진한 적색) */
+  --accent-color: #8B1A1A;     
 
   /* 서체 정의 */
   --font-serif: 'Noto Serif KR', serif;
   --font-sans: 'Noto Sans KR', sans-serif;
 
-  /* 레이아웃 폭 (가독성과 안정감을 위해 축소 조정) */
-  --max-content-width: 680px;  /* 본문 읽기 최적 폭 */
-  --wide-content-width: 900px; /* 이미지/차트용 최대 폭 */
+  /* 레이아웃 폭 조정 */
+  --max-content-width: 640px;  /* 노트북 기준 화면의 약 1/2만 차지하도록 설계된 폭 */
+  --vis-max-width: 1000px;     /* 그래프가 짤리지 않고 여유롭게 표시되기 위한 시각화 폭 */
 }
 
 * {
@@ -44,14 +43,14 @@ body {
    1. 헤더 (Hero Header)
    ========================================================================== */
 .hero-header {
-  padding: 100px 24px 60px 24px;
+  padding: 120px 24px 80px 24px;
   border-bottom: 1px solid var(--border-color);
   text-align: center;
-  background-color: var(--bg-subtle); /* 헤더 영역에 차분한 대비감 부여 */
+  background-color: var(--bg-subtle);
 }
 
 .header-container {
-  max-width: var(--max-content-width);
+  max-width: var(--max-content-width); /* 헤더 텍스트 폭도 본문 폭과 통일 */
   margin: 0 auto;
 }
 
@@ -68,15 +67,15 @@ body {
 .main-title {
   font-family: var(--font-sans);
   font-weight: 900;
-  font-size: 2.3rem;
+  font-size: 2.2rem;
   line-height: 1.35;
   color: var(--text-color);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .subtitle {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
   margin-bottom: 30px;
   line-height: 1.6;
@@ -92,17 +91,17 @@ body {
 }
 
 /* ==========================================================================
-   2. 본문 레이아웃 및 텍스트 구성
+   2. 본문 레이아웃 및 텍스트 구성 (노트북 화면 절반 이하 타겟팅)
    ========================================================================== */
 .content-wrapper {
   padding: 60px 0;
 }
 
 .story-section {
-  margin-bottom: 80px; /* 섹션 간 정돈된 상하 여백 */
+  margin-bottom: 80px;
 }
 
-/* 기사 본문 영역 (680px로 폭을 좁히고 좌우 여백을 넓혀 가독성 향상) */
+/* 기사 텍스트 기본 영역 (좌우 꽉 차지 않고 가운데에 집중되도록 고정) */
 .article-text {
   max-width: var(--max-content-width);
   margin: 0 auto;
@@ -112,16 +111,16 @@ body {
 .section-title {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   line-height: 1.4;
-  margin-top: 60px;
-  margin-bottom: 24px;
+  margin-top: 50px;
+  margin-bottom: 20px;
   color: var(--text-color);
 }
 
 p {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.025rem;
   margin-bottom: 1.8rem;
   color: var(--text-color);
   text-align: justify;
@@ -130,7 +129,7 @@ p {
 /* 인용구 스타일 */
 blockquote {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   line-height: 1.8;
   color: var(--text-muted);
   border-left: 4px solid var(--accent-color);
@@ -152,16 +151,14 @@ blockquote::before {
 }
 
 /* ==========================================================================
-   3. 사진 및 멀티미디어 컨테이너
+   3. 사진 및 이미지 영역 (글자 폭보단 넓되, 안정적인 한계폭 설정)
    ========================================================================== */
-/* 미디어 폭 제한 (900px로 축소하여 화면을 너무 메우지 않도록 조정) */
 .wide-layout {
-  max-width: var(--wide-content-width);
-  margin: 60px auto;
+  max-width: var(--vis-max-width);
+  margin: 50px auto;
   padding: 0 24px;
 }
 
-/* 가로 2열 배치 */
 .double-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -177,7 +174,6 @@ blockquote::before {
   height: auto;
   object-fit: cover;
   border: 1px solid var(--border-color);
-  background-color: var(--bg-subtle);
 }
 
 figcaption {
@@ -189,39 +185,33 @@ figcaption {
 }
 
 /* ==========================================================================
-   4. 시각화 영역 (시각화 1 ~ 4)
+   4. 시각화 영역 (시각화 1 ~ 4 - 그래프 짤림 완벽 방지)
    ========================================================================== */
-/* 차트 영역 전체가 너무 거대해지는 것을 방지하기 위해 컨테이너 폭 제한 */
 .visualization-container {
   background-color: var(--bg-color);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
-  padding: 50px 24px;
+  padding: 60px 0;
   margin: 60px auto;
-  max-width: var(--wide-content-width); /* 가로 폭 900px로 제어 */
+  width: 100%;
 }
 
-/* 화면을 꽉 채우는 기존 풀 블리드 스타일을 필요할 때만 사용 가능하도록 유지하되 안전장치 마련 */
-.full-bleed {
-  max-width: 100%;
-  padding-left: 0;
-  padding-right: 0;
-  margin: 60px 0;
+/* 그래프 내용이 안전하게 담길 수 있는 이너 영역 */
+.vis-inner {
+  max-width: var(--vis-max-width); /* 가로 폭 1000px로 넉넉하게 보장 */
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 .vis-header {
-  max-width: var(--max-content-width);
+  max-width: var(--max-content-width); /* 차트 헤더 정보는 본문 폭과 통일하여 일체감 유지 */
   margin: 0 auto 24px auto;
-}
-
-.vis-header.text-center {
-  text-align: center;
 }
 
 .vis-title {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   margin-bottom: 6px;
   color: var(--text-color);
 }
@@ -232,35 +222,48 @@ figcaption {
   color: #6c757d;
 }
 
-/* 차트/지도 컨테이너 본체 (높이 축소 적용) */
+/* 차트/지도 컨테이너 본체 */
 .chart-box {
   width: 100%;
-  min-height: 320px; /* 기존 450px에서 축소 */
+  min-height: 400px; /* 기본 구역 확보용 최소 높이 */
+  height: auto;      /* 내용물(iframe, canvas)의 실사이즈에 대응 */
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
+  overflow: visible;  /* 절대 짤리지 않도록 설정 */
 }
 
-/* 지도 영역 등 세로 공간이 추가로 필요한 경우에만 높이 증가 (기존 600px -> 450px 축소) */
-.full-height {
-  min-height: 450px;
+/* 동적 HTML 그래프(Iframe, SVG, Canvas 등)가 들어올 때의 대응 스타일 */
+.chart-box iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border: none;
+  display: block;
+}
+
+.chart-box canvas,
+.chart-box svg,
+.chart-box > div {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  overflow: visible !important; /* 내부 라이브러리 짤림 최소화 */
 }
 
 .placeholder-text {
   font-family: var(--font-sans);
   font-size: 0.85rem;
   color: #adb5bd;
+  padding: 40px;
+  text-align: center;
 }
 
 /* ==========================================================================
-   5. 스크롤 인터랙션 (페이드인 효과 유지)
+   5. 스크롤 인터랙션 및 푸터
    ========================================================================== */
 .fade-in {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(15px);
   transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
@@ -269,9 +272,6 @@ figcaption {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   6. 푸터 (Footer)
-   ========================================================================== */
 .main-footer {
   background-color: #111111;
   color: #868e96;
@@ -307,7 +307,7 @@ figcaption {
 }
 
 /* ==========================================================================
-   7. 반응형 레이아웃 (768px 이하 모바일 디바이스)
+   6. 반응형 레이아웃 (768px 이하 모바일 디바이스)
    ========================================================================== */
 @media (max-width: 768px) {
   .hero-header {
@@ -315,11 +315,7 @@ figcaption {
   }
 
   .main-title {
-    font-size: 1.8rem;
-  }
-
-  .subtitle {
-    font-size: 1rem;
+    font-size: 1.7rem;
   }
 
   .double-col {
@@ -328,36 +324,15 @@ figcaption {
   }
 
   .story-section {
-    margin-bottom: 60px;
-  }
-
-  .chart-box {
-    min-height: 280px;
-  }
-  
-  .full-height {
-    min-height: 360px;
+    margin-bottom: 50px;
   }
 
   p {
-    font-size: 0.98rem;
-    line-height: 1.7;
-    margin-bottom: 1.4rem;
+    font-size: 0.96rem;
+    line-height: 1.75;
   }
 
-  .section-title {
-    font-size: 1.3rem;
-    margin-top: 40px;
-    margin-bottom: 16px;
-  }
-
-  blockquote {
-    font-size: 1.05rem;
-    margin: 35px 0;
-    padding-left: 18px;
-  }
-
-  blockquote::before {
-    font-size: 2.5rem;
+  .chart-box {
+    min-height: 300px;
   }
 }
